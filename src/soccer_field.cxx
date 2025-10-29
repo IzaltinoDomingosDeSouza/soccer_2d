@@ -132,14 +132,18 @@ public:
     
     
     //USED FOR DEBUG AND TO GET PLAYER POSITION FOR PENALTY
-    const float penalty_mark_size = 16.f;
-    m_left_penalty_mark.setSize(sf::Vector2f(penalty_mark_size,penalty_mark_size));
-    m_left_penalty_mark.setPosition(sf::Vector2f(penalty_area_width + line_size,(size.y-penalty_mark_size)/2));
+    m_left_penalty_mark.setSize(sf::Vector2f(m_mark_size,m_mark_size));
+    m_left_penalty_mark.setPosition(sf::Vector2f(penalty_area_width + line_size,(size.y-m_mark_size)/2));
     m_left_penalty_mark.setFillColor(sf::Color::White);
     
-    m_right_penalty_mark.setSize(sf::Vector2f(penalty_mark_size,penalty_mark_size));
-    m_right_penalty_mark.setPosition(sf::Vector2f(size.x - (penalty_area_width + line_size + penalty_mark_size),(size.y-penalty_mark_size)/2));
+    m_right_penalty_mark.setSize(sf::Vector2f(m_mark_size,m_mark_size));
+    m_right_penalty_mark.setPosition(sf::Vector2f(size.x - (penalty_area_width + line_size + m_mark_size),(size.y-m_mark_size)/2));
     m_right_penalty_mark.setFillColor(sf::Color::White);
+    
+    
+    m_field_middle_mark.setSize(sf::Vector2f(m_mark_size,m_mark_size));
+    m_field_middle_mark.setPosition(sf::Vector2f((size.x-m_mark_size)/2,(size.y-m_mark_size)/2));
+    m_field_middle_mark.setFillColor(sf::Color::White);
   }
   void draw(sf::RenderWindow & window)
   {
@@ -172,6 +176,8 @@ public:
     //USED FOR DEBUG
     //window.draw(m_left_penalty_mark);
     //window.draw(m_right_penalty_mark);
+    
+    //window.draw(m_field_middle_mark);
   }
   void shutdown()
   {
@@ -210,10 +216,16 @@ public:
       
     return m_right_penalty_mark.getPosition();
   }
+  sf::Vector2f get_field_middle_mark()
+  {
+    return m_field_middle_mark.getPosition();
+  }
   
 private:
   const sf::Color LIGHT_COLOR = sf::Color(70,137,68);
   const sf::Color DARK_COLOR = sf::Color(63,122,57);
+  
+  const float m_mark_size = 18.f; //BALL TEXTURE SIZE
   
   std::vector<std::unique_ptr<sf::RectangleShape>> m_stripes_pattern;
   
@@ -238,4 +250,6 @@ private:
   
   sf::RectangleShape m_left_penalty_mark;
   sf::RectangleShape m_right_penalty_mark;
+  
+  sf::RectangleShape m_field_middle_mark;
 };
