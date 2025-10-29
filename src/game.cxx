@@ -6,6 +6,7 @@ export module Game;
 
 import GameApplication;
 import SoccerField;
+import Ball;
 
 export class Game final : public GameApplication
 {
@@ -43,26 +44,30 @@ public:
 private:
   void init() override
   {
-    field.init({800,500});
-    
+    m_field.init({800,500});
+    auto mark = m_field.get_field_middle_mark();
+    m_ball.init(mark);
   }
   void update(float deltaTime) override
   {
-
+    m_ball.update(deltaTime);
   }
   void draw() override
   {
     m_window.clear(sf::Color::Black);
     
-    field.draw(m_window);
+    m_field.draw(m_window);
+    m_ball.draw(m_window);
     
     m_window.display();
   }
   void shutdown() override
   {
-    field.shutdown();
+    m_field.shutdown();
+    m_ball.shutdown();
   }
 private:
   sf::RenderWindow m_window;
-  SoccerField field;
+  SoccerField m_field;
+  Ball m_ball;
 };

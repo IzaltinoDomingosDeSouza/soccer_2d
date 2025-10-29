@@ -19,6 +19,7 @@ target_sources(${PROJECT_NAME} PRIVATE
         src/game_application.cxx
         src/soccer_field.cxx
         src/rectangle_collision.cxx
+        src/ball.cxx
 )
 
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
